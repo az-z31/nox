@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nox Books</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="left-nav">
+      <div class="brand">Nox</div>
+      <nav>
+        <button class="nav-item active" data-nav="dashboard">Dashboard</button>
+        <button class="nav-item" data-nav="discover">Discover</button>
+        <button class="nav-item" data-nav="library">Library</button>
+        <button class="nav-item" data-nav="analytics">Analytics</button>
+        <button class="nav-item" data-nav="settings">Settings</button>
+      </nav>
+      <button class="logout">Logout</button>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="chip">Location: Global</div>
+        <div class="chip">Eng</div>
+        <div class="chip premium">Premium</div>
+        <button id="accountBtn" class="chip account">Guest</button>
+        <input id="searchInput" class="search" placeholder="Search title, author, ISBN, subject" />
+      </header>
+
+      <section class="search-results panel" id="searchSection" hidden>
+        <div class="section-head">
+          <h2 id="searchSectionTitle">Search Results</h2>
+          <button id="clearSearch" class="soft-btn">Clear</button>
+        </div>
+        <div class="continue-grid" id="searchGrid"></div>
+      </section>
+
+      <section class="continue-reading panel">
+        <h2>Continue Reading</h2>
+        <div class="continue-grid" id="continueGrid"></div>
+      </section>
+
+      <section class="reader-panel panel">
+        <div class="reader-tools">
+          <button>Book Overview</button>
+          <button class="icon-btn">Metadata</button>
+          <button class="icon-btn">Sources</button>
+          <button class="icon-btn">Links</button>
+        </div>
+        <article id="synopsis" class="synopsis"></article>
+      </section>
+    </main>
+
+    <aside class="right-panel">
+      <div class="selected-book panel" id="selectedBook"></div>
+      <div class="quick-library panel">
+        <h3>Quick Library</h3>
+        <div id="quickList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

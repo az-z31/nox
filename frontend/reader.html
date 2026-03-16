@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nox Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs" type="module"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+</head>
+<body>
+  <div class="reader-shell">
+    <header class="reader-header panel">
+      <a href="index.html">Back</a>
+      <div>
+        <label>Theme</label>
+        <button id="toggleTheme">Toggle</button>
+      </div>
+      <div>
+        <label>Font</label>
+        <input id="fontSize" type="range" min="14" max="30" value="18" />
+      </div>
+      <select id="formatType">
+        <option value="txt">Text</option>
+        <option value="epub">EPUB</option>
+        <option value="pdf">PDF</option>
+      </select>
+      <input id="sourceUrl" placeholder="https://..." />
+      <button id="loadBook">Load</button>
+    </header>
+
+    <main class="reader-body panel">
+      <aside class="chapter-list" id="chapterList"></aside>
+      <section class="reader-canvas-wrap">
+        <div id="txtReader" class="txt-reader" contenteditable="true"></div>
+        <div id="epubReader" class="epub-reader"></div>
+        <canvas id="pdfCanvas"></canvas>
+      </section>
+    </main>
+
+    <footer class="reader-header panel">
+      <input id="readerProgress" type="range" min="0" max="100" value="0" />
+      <span id="readerProgressLabel">0%</span>
+      <button id="saveProgress">Save Progress</button>
+    </footer>
+  </div>
+  <script type="module" src="assets/reader.js"></script>
+</body>
+</html>

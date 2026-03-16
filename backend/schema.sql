@@ -1,0 +1,82 @@
+CREATE TABLE IF NOT EXISTS users (
+  id SERIAL PRIMARY KEY,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS books_cache (
+  id SERIAL PRIMARY KEY,
+  book_key VARCHAR(255) UNIQUE NOT NULL,
+  title VARCHAR(500) NOT NULL,
+  author VARCHAR(500) NOT NULL DEFAULT '',
+  description TEXT NOT NULL DEFAULT '',
+  subjects JSONB,
+  cover_url VARCHAR(1000) NOT NULL DEFAULT '',
+  publication_date VARCHAR(100) NOT NULL DEFAULT '',
+  metadata JSONB,
+  rating DOUBLE PRECISION NOT NULL DEFAULT 0,
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_library (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_key VARCHAR(255) NOT NULL,
+  status VARCHAR(30) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_user_book_status UNIQUE (user_id, book_key, status)
+);
+
+CREATE TABLE IF NOT EXISTS reading_progress (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_key VARCHAR(255) NOT NULL,
+  progress_percent DOUBLE PRECISION NOT NULL DEFAULT 0,
+  chapter_ref VARCHAR(255) NOT NULL DEFAULT '',
+  locator VARCHAR(1000) NOT NULL DEFAULT '',
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  CONSTRAINT uq_user_progress UNIQUE (user_id, book_key)
+);
+
+CREATE TABLE IF NOT EXISTS collections (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  name VARCHAR(150) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS collection_books (
+  id SERIAL PRIMARY KEY,
+  collection_id INTEGER NOT NULL REFERENCES collections(id) ON DELETE CASCADE,
+  book_key VARCHAR(255) NOT NULL,
+  CONSTRAINT uq_collection_book UNIQUE (collection_id, book_key)
+);
+
+CREATE TABLE IF NOT EXISTS reading_history (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  book_key VARCHAR(255) NOT NULL,
+  opened_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS installed_plugins (
+  id SERIAL PRIMARY KEY,
+  plugin_id VARCHAR(255) UNIQUE NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  version VARCHAR(50) NOT NULL,
+  base_url VARCHAR(1000) NOT NULL,
+  manifest_url VARCHAR(1000) NOT NULL,
+  manifest JSONB NOT NULL,
+  enabled_globally BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMP NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_plugin_state (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  plugin_id VARCHAR(255) NOT NULL,
+  enabled BOOLEAN NOT NULL DEFAULT TRUE,
+  CONSTRAINT uq_user_plugin UNIQUE (user_id, plugin_id)
+);

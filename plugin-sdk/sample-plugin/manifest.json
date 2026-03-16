@@ -1,0 +1,9 @@
+{
+  "id": "plugin.example.books",
+  "name": "Example Book Source",
+  "version": "1.0.0",
+  "description": "Provides readable and downloadable book files",
+  "resources": ["catalog", "meta", "sources"],
+  "types": ["book"],
+  "idPrefixes": ["/works/", "google:"]
+}
