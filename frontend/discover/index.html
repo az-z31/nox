@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nox Discover</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="left-nav">
+      <div class="brand">Nox</div>
+      <nav>
+        <a class="nav-item" href="/">Dashboard</a>
+        <a class="nav-item active" href="/discover/">Discover</a>
+        <a class="nav-item" href="/library/">Library</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="page-head">
+        <input id="searchInput" class="search discover-search" placeholder="Search title, author, ISBN, subject" />
+      </header>
+
+      <section class="search-results panel headless" id="searchSection">
+        <div class="section-head">
+          <h2 id="searchSectionTitle"></h2>
+          <button id="clearSearch" class="soft-btn">Clear</button>
+        </div>
+        <div id="searchGrid"></div>
+      </section>
+
+      <section class="reader-panel panel overview-modal closed" id="overviewPanel">
+        <div class="reader-tools">
+          <button>Book Overview</button>
+          <button class="icon-btn">Metadata</button>
+          <button class="icon-btn">Sources</button>
+          <button class="icon-btn">Links</button>
+          <button class="icon-btn close-x" id="closeOverviewBtn" aria-label="Close">X</button>
+        </div>
+        <article id="synopsis" class="synopsis"></article>
+      </section>
+    </main>
+  </div>
+  <div id="overviewBackdrop" class="overview-backdrop hidden"></div>
+  <script src="../assets/discover.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+.env
+.env.local
+.env.*
+!**/.env.example
+
+# Python caches and virtual environments
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py[cod]
+.venv/
+venv/
+
+# Local runtime data
+*.db
+backend/storage/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db

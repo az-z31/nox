@@ -109,3 +109,17 @@ class UserPluginState(Base):
     enabled: Mapped[bool] = mapped_column(Boolean, default=True)
 
     __table_args__ = (UniqueConstraint("user_id", "plugin_id", name="uq_user_plugin"),)
+
+
+class UploadedDocument(Base):
+    __tablename__ = "uploaded_documents"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    file_name: Mapped[str] = mapped_column(String(255))
+    stored_path: Mapped[str] = mapped_column(String(1000))
+    file_type: Mapped[str] = mapped_column(String(20))  # pdf or epub
+    title: Mapped[str] = mapped_column(String(500), default="")
+    author: Mapped[str] = mapped_column(String(500), default="")
+    inferred_from_metadata: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)

@@ -80,3 +80,15 @@ CREATE TABLE IF NOT EXISTS user_plugin_state (
   enabled BOOLEAN NOT NULL DEFAULT TRUE,
   CONSTRAINT uq_user_plugin UNIQUE (user_id, plugin_id)
 );
+
+CREATE TABLE IF NOT EXISTS uploaded_documents (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  file_name VARCHAR(255) NOT NULL,
+  stored_path VARCHAR(1000) NOT NULL,
+  file_type VARCHAR(20) NOT NULL,
+  title VARCHAR(500) NOT NULL DEFAULT '',
+  author VARCHAR(500) NOT NULL DEFAULT '',
+  inferred_from_metadata BOOLEAN NOT NULL DEFAULT FALSE,
+  created_at TIMESTAMP NOT NULL DEFAULT NOW()
+);

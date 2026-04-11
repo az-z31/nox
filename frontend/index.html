@@ -14,57 +14,48 @@
     <aside class="left-nav">
       <div class="brand">Nox</div>
       <nav>
-        <button class="nav-item active" data-nav="dashboard">Dashboard</button>
-        <button class="nav-item" data-nav="discover">Discover</button>
-        <button class="nav-item" data-nav="library">Library</button>
-        <button class="nav-item" data-nav="analytics">Analytics</button>
-        <button class="nav-item" data-nav="settings">Settings</button>
+        <a class="nav-item active" href="/">Dashboard</a>
+        <a class="nav-item" href="/discover/">Discover</a>
+        <a class="nav-item" href="/library/">Library</a>
       </nav>
-      <button class="logout">Logout</button>
     </aside>
 
     <main class="main-content">
-      <header class="topbar">
-        <div class="chip">Location: Global</div>
-        <div class="chip">Eng</div>
-        <div class="chip premium">Premium</div>
-        <button id="accountBtn" class="chip account">Guest</button>
-        <input id="searchInput" class="search" placeholder="Search title, author, ISBN, subject" />
+      <header class="page-head">
+        <h1>Dashboard</h1>
       </header>
 
-      <section class="search-results panel" id="searchSection" hidden>
+      <section class="continue-reading panel" id="continueSection">
+        <h2>Continue Reading</h2>
+        <div class="rail-wrap" id="continueRail">
+          <button id="continuePrev" class="arrow-btn rail-side left" aria-label="Scroll left">&#8249;</button>
+          <div class="continue-grid" id="continueGrid"></div>
+          <button id="continueNext" class="arrow-btn rail-side right" aria-label="Scroll right">&#8250;</button>
+        </div>
+      </section>
+
+      <section class="search-results panel" id="searchSection">
         <div class="section-head">
-          <h2 id="searchSectionTitle">Search Results</h2>
-          <button id="clearSearch" class="soft-btn">Clear</button>
+          <h2 id="searchSectionTitle">Suggested Books</h2>
         </div>
         <div class="continue-grid" id="searchGrid"></div>
       </section>
 
-      <section class="continue-reading panel">
-        <h2>Continue Reading</h2>
-        <div class="continue-grid" id="continueGrid"></div>
-      </section>
-
-      <section class="reader-panel panel">
+      <section class="reader-panel panel overview-modal closed" id="overviewPanel">
         <div class="reader-tools">
           <button>Book Overview</button>
           <button class="icon-btn">Metadata</button>
           <button class="icon-btn">Sources</button>
           <button class="icon-btn">Links</button>
+          <button class="icon-btn close-x" id="closeOverviewBtn" aria-label="Close">X</button>
         </div>
         <article id="synopsis" class="synopsis"></article>
       </section>
     </main>
 
-    <aside class="right-panel">
-      <div class="selected-book panel" id="selectedBook"></div>
-      <div class="quick-library panel">
-        <h3>Quick Library</h3>
-        <div id="quickList"></div>
-      </div>
-    </aside>
   </div>
+  <div id="overviewBackdrop" class="overview-backdrop hidden"></div>
 
-  <script src="assets/app.js"></script>
+  <script src="assets/dashboard.js"></script>
 </body>
 </html>
